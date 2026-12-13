@@ -1,0 +1,72 @@
+# .NET build outputs and local state
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+TestResults/
+*.trx
+coverage*.json
+coverage*.xml
+coverage*.info
+*.nupkg
+*.snupkg
+*.DotSettings.user
+artifacts/
+publish/
+*.dbmdl
+*.dbcontext
+
+# SQLite databases and sidecar files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.keystore
+
+# Angular and Node build outputs
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.nx/
+out-tsc/
+
+# IDE and editor state
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+**/.vscode/*
+!**/.vscode/extensions.json
+!**/.vscode/launch.json
+.idea/
+*.swp
+
+# Logs and temporary files
+*.log
+logs/
+*.bak
+*.tmp
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

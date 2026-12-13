@@ -1,0 +1,118 @@
+<div class="atm-container">
+  <header>
+    <h1>🏧 ATM Terminal</h1>
+  </header>
+
+  <div class="main-content">
+    <!-- Panel Izquierdo: Cuentas -->
+    <aside class="accounts-panel">
+      <h2>Mis Cuentas</h2>
+      @for (acc of accounts(); track acc.id) {
+        <div
+          class="account-card"
+          [class.active]="selectedAccount()?.id === acc.id"
+          (click)="selectAccount(acc)"
+        >
+          <h3>
+            <p class="account-number">{{ acc.id | slice: 0 : 8 | uppercase }}</p>
+            {{ acc.name }}
+          </h3>
+
+          <p class="balance">$ {{ acc.balance | number: '1.2-2' }}</p>
+        </div>
+      }
+    </aside>
+
+    <!-- Panel Derecho: Operaciones e Historial -->
+    <main class="operations-panel">
+      @if (message()) {
+        <div class="alert" [class.error]="isError()" [class.success]="!isError()">
+          {{ message() }}
+        </div>
+      }
+
+      @if (selectedAccount(); as selected) {
+        <div class="action-section">
+          <h2>Operaciones: {{ selected.name }}</h2>
+
+          <div class="form-group">
+            <label>Monto ($)</label>
+            <input
+              type="number"
+              [(ngModel)]="actionAmount"
+              min="1"
+              placeholder="0.00"
+              class="form-control"
+            />
+          </div>
+
+          <div class="buttons-row">
+            <button class="btn btn-success" (click)="onDeposit()" [disabled]="!actionAmount()">
+              Depositar
+            </button>
+            <button class="btn btn-warning" (click)="onWithdraw()" [disabled]="!actionAmount()">
+              Retirar
+            </button>
+          </div>
+
+          <div class="transfer-section">
+            <h3>Transferir a otra cuenta</h3>
+            <select [(ngModel)]="transferTargetId" class="form-control">
+              <option value="">Seleccione cuenta destino...</option>
+              @for (acc of accounts(); track acc.id) {
+                @if (acc.id !== selected.id) {
+                  <option [value]="acc.id">
+                    {{ acc.name }} - {{ acc.id | slice: 0 : 8 | uppercase }}
+                  </option>
+                }
+              }
+            </select>
+            <button
+              class="btn btn-primary mt-2"
+              (click)="onTransfer()"
+              [disabled]="!actionAmount() || !transferTargetId()"
+            >
+              Transferir
+            </button>
+          </div>
+        </div>
+
+        <div class="history-section">
+          <h2>Historial de Transacciones</h2>
+          @if (selectedTransactions().length === 0) {
+            <p class="empty-state">No hay transacciones recientes.</p>
+          } @else {
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Monto</th>
+                  <th>Saldo Restante</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (tx of selectedTransactions(); track tx.id) {
+                  <tr>
+                    <td>{{ tx.occurredAt | date: 'short' }}</td>
+                    <td>
+                      <span
+                        class="badge"
+                        [class.bg-success]="tx.type === 'Deposit' || tx.type === 'TransferIn'"
+                        [class.bg-warning]="tx.type === 'Withdrawal' || tx.type === 'TransferOut'"
+                      >
+                        {{ translateTransactionType(tx.type) }}
+                      </span>
+                    </td>
+                    <td>$ {{ tx.amount | number: '1.2-2' }}</td>
+                    <td>$ {{ tx.balanceAfter | number: '1.2-2' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+    </main>
+  </div>
+</div>
